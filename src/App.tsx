@@ -9,6 +9,11 @@ import Dashboard from "./pages/Dashboard";
 import Plans from "./pages/Plans";
 import Blog from "./pages/Blog";
 import Auth from "./pages/Auth";
+import Profile from "./pages/Profile";
+import CreateGroup from "./pages/CreateGroup";
+import BoostGroup from "./pages/BoostGroup";
+import Credits from "./pages/Credits";
+import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -26,6 +31,11 @@ const App = () => (
           <Route path="/plans" element={<Plans />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/auth" element={<Auth />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/create-group" element={<CreateGroup />} />
+          <Route path="/boost-group" element={<BoostGroup />} />
+          <Route path="/credits" element={<Credits />} />
+          <Route path="/admin" element={<Admin />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -14,6 +14,7 @@ export const mockCategories = [
 export const mockGroups = [
   {
     id: '1',
+    user_id: 'user-1',
     name: 'Programadores Brasil',
     slug: 'programadores-brasil',
     description: 'Grupo para programadores discutirem tecnologia, compartilharem conhecimento e networking.',
@@ -31,6 +32,7 @@ export const mockGroups = [
   },
   {
     id: '2',
+    user_id: 'user-1',
     name: 'Empreendedores Digital',
     slug: 'empreendedores-digital',
     description: 'Comunidade de empreendedores digitais compartilhando estratégias, dicas e oportunidades de negócios.',
@@ -48,6 +50,7 @@ export const mockGroups = [
   },
   {
     id: '3',
+    user_id: 'user-2',
     name: 'Estudantes de TI',
     slug: 'estudantes-ti',
     description: 'Grupo para estudantes de Tecnologia da Informação trocarem experiências e materiais de estudo.',
@@ -64,6 +67,7 @@ export const mockGroups = [
   },
   {
     id: '4',
+    user_id: 'user-2',
     name: 'Filmes e Séries',
     slug: 'filmes-series',
     description: 'Discussões sobre os melhores filmes e séries, recomendações e análises.',
@@ -80,6 +84,7 @@ export const mockGroups = [
   },
   {
     id: '5',
+    user_id: 'user-2',
     name: 'Futebol Brasil',
     slug: 'futebol-brasil',
     description: 'Tudo sobre futebol brasileiro: notícias, debates, campeonatos e muito mais!',
@@ -97,6 +102,7 @@ export const mockGroups = [
   },
   {
     id: '6',
+    user_id: 'user-2',
     name: 'Gamers Unite',
     slug: 'gamers-unite',
     description: 'Comunidade de jogadores para formar squads, compartilhar dicas e discutir os melhores games.',
@@ -171,7 +177,7 @@ export const mockUser = {
   email: 'joao@example.com',
   phone_number: '+5511999999999',
   avatar_url: '',
-  role: 'user',
+  role: 'admin',
   credits: 50,
   is_banned: false,
 };
