@@ -9,6 +9,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Search, TrendingUp, Sparkles, BookOpen } from "lucide-react";
 import { mockGroups, mockCategories, mockBlogPosts } from "@/lib/mockData";
 import { Link } from "react-router-dom";
+import { SeoHead } from "@/components/SeoHead";
+import { SITE_URL, generateWebSiteSchema } from "@/lib/seo";
+import { trackEvent } from "@/hooks/useGoogleAnalytics";
 
 const Index = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -41,8 +44,18 @@ const Index = () => {
     return matchesSearch && matchesCategory;
   });
 
+  const schema = generateWebSiteSchema();
+
   return (
     <div className="min-h-screen bg-background">
+      <SeoHead
+        title="Só Grupos TOP - Descubra os Melhores Grupos do WhatsApp, Telegram e Discord"
+        description="Encontre e participe das melhores comunidades no WhatsApp, Telegram e Discord. Milhares de grupos organizados por categoria. Cadastre seu grupo gratuitamente!"
+        keywords="grupos whatsapp, grupos telegram, grupos discord, comunidades online, cadastrar grupo, grupos brasil, divulgar grupo"
+        canonical={SITE_URL}
+        schemaData={schema}
+      />
+      
       <Header />
 
       {/* Hero Section */}
@@ -84,7 +97,12 @@ const Index = () => {
                   placeholder="Buscar grupos..."
                   className="pl-10"
                   value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
+                  onChange={(e) => {
+                    setSearchTerm(e.target.value);
+                    if (e.target.value.length > 2) {
+                      trackEvent("search", { search_term: e.target.value });
+                    }
+                  }}
                 />
               </div>
               <Tabs value={selectedCategory} onValueChange={setSelectedCategory} className="w-full md:w-auto">

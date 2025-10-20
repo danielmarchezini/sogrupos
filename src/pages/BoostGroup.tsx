@@ -10,6 +10,10 @@ import { Slider } from "@/components/ui/slider";
 import { mockUser, mockGroups } from "@/lib/mockData";
 import { ArrowLeft, Zap, CreditCard, Clock } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { SeoHead } from "@/components/SeoHead";
+import { SITE_URL } from "@/lib/seo";
+import { trackEvent } from "@/hooks/useGoogleAnalytics";
+import { trackPixelEvent } from "@/hooks/useFacebookPixel";
 
 const BoostGroup = () => {
   const navigate = useNavigate();
@@ -42,6 +46,9 @@ const BoostGroup = () => {
       return;
     }
 
+    trackEvent("boost_group", { group_name: selectedGroup?.name, credits: creditsToUse });
+    trackPixelEvent("Purchase", { value: creditsToUse, currency: "BRL" });
+    
     toast({
       title: "Grupo impulsionado!",
       description: `Seu grupo está em destaque por ${totalDays > 0 ? `${totalDays}d ` : ''}${remainingHours}h.`,
@@ -54,6 +61,13 @@ const BoostGroup = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SeoHead
+        title="Impulsionar Grupo"
+        description="Impulsione seu grupo e aumente sua visibilidade."
+        canonical={`${SITE_URL}/boost-group`}
+        noindex={true}
+        nofollow={true}
+      />
       <Header />
 
       <div className="container mx-auto px-4 py-8 max-w-3xl">

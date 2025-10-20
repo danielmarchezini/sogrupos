@@ -6,6 +6,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Plus, TrendingUp, Coins, Users, Settings } from "lucide-react";
 import { mockGroups, mockUser } from "@/lib/mockData";
+import { SeoHead } from "@/components/SeoHead";
+import { SITE_URL } from "@/lib/seo";
 
 const Dashboard = () => {
   // Filtrar grupos do usuário (mock - todos grupos para demo)
@@ -13,6 +15,14 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SeoHead
+        title="Dashboard"
+        description="Gerencie seus grupos e acompanhe estatísticas."
+        canonical={`${SITE_URL}/dashboard`}
+        noindex={true}
+        nofollow={true}
+      />
+      
       <Header isAuthenticated={true} />
 
       <div className="container mx-auto px-4 py-8">

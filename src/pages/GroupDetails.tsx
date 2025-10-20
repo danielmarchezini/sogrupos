@@ -7,6 +7,12 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { ArrowLeft, MessageCircle, Send, Hash, Users, Shield, ExternalLink } from "lucide-react";
 import { mockGroups } from "@/lib/mockData";
+import { SeoHead } from "@/components/SeoHead";
+import { ShareButtons } from "@/components/ShareButtons";
+import { Breadcrumb } from "@/components/Breadcrumb";
+import { SITE_URL, generateArticleSchema } from "@/lib/seo";
+import { trackEvent } from "@/hooks/useGoogleAnalytics";
+import { trackPixelEvent } from "@/hooks/useFacebookPixel";
 
 const GroupDetails = () => {
   const { slug } = useParams();
@@ -46,11 +52,51 @@ const GroupDetails = () => {
     .filter((g) => g.category_id === group.category_id && g.id !== group.id)
     .slice(0, 3);
 
+  const groupUrl = `${SITE_URL}/grupo-whats/${group.slug}`;
+  const categoryName = group.category?.name || "Grupo";
+  
+  const schema = generateArticleSchema({
+    headline: group.name,
+    description: group.description,
+    image: group.image_url,
+    datePublished: group.created_at,
+  });
+
+  const handleEnterGroup = () => {
+    trackEvent("click_group", {
+      group_name: group.name,
+      category: categoryName,
+      group_type: group.group_type,
+    });
+    trackPixelEvent("ViewContent", {
+      content_name: group.name,
+      content_category: categoryName,
+    });
+  };
+
   return (
     <div className="min-h-screen bg-background">
+      <SeoHead
+        title={`${group.name} - Grupo de ${categoryName}`}
+        description={`${group.description.substring(0, 155)} - Entre agora no grupo e participe da comunidade!`}
+        keywords={`${categoryName}, grupo ${group.group_type}, ${group.name}, grupos brasil, comunidade`}
+        ogImage={group.image_url}
+        ogType="article"
+        canonical={groupUrl}
+        publishedTime={group.created_at}
+        schemaData={schema}
+      />
       <Header />
 
       <div className="container mx-auto px-4 py-8">
+        <Breadcrumb
+          items={[
+            { label: "Home", href: "/" },
+            { label: categoryName, href: `/?category=${group.category_id}` },
+            { label: group.name },
+          ]}
+        />
+
         <Button variant="ghost" className="mb-6" asChild>
           <Link to="/">
             <ArrowLeft className="mr-2 h-4 w-4" />
@@ -125,7 +171,18 @@ const GroupDetails = () => {
 
                 <Separator />
 
-                <Button size="lg" className="w-full" asChild>
+                {/* Share Buttons */}
+                <div>
+                  <ShareButtons
+                    url={groupUrl}
+                    title={group.name}
+                    description={group.description}
+                  />
+                </div>
+
+                <Separator />
+
+                <Button size="lg" className="w-full" asChild onClick={handleEnterGroup}>
                   <a href={group.invite_link} target="_blank" rel="noopener noreferrer">
                     <Users className="mr-2 h-5 w-5" />
                     Entrar no Grupo

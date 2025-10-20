@@ -152,24 +152,162 @@ export const mockBlogPosts = [
     title: '10 Dicas para Crescer seu Grupo do WhatsApp',
     slug: '10-dicas-crescer-grupo-whatsapp',
     excerpt: 'Aprenda estratégias comprovadas para aumentar o engajamento e número de membros no seu grupo.',
-    content: '# Conteúdo do post aqui...',
+    content: `# 10 Dicas para Crescer seu Grupo do WhatsApp
+
+## Introdução
+
+Crescer um grupo do WhatsApp de forma orgânica pode ser desafiador, mas com as estratégias certas, você pode aumentar significativamente o número de membros e o engajamento. Neste artigo, vamos compartilhar 10 dicas comprovadas para fazer seu grupo crescer.
+
+## 1. Defina um Propósito Claro
+
+Tenha uma descrição clara do grupo que explique exatamente o que os membros podem esperar. Grupos com propósito bem definido atraem pessoas mais engajadas.
+
+## 2. Crie Regras Claras
+
+Estabeleça regras desde o início. Isso mantém a ordem e garante que todos saibam o que é permitido ou não.
+
+## 3. Publique Conteúdo de Valor
+
+Compartilhe conteúdo relevante e útil regularmente. Evite spam e foque em qualidade sobre quantidade.
+
+## 4. Seja Consistente
+
+Mantenha uma frequência consistente de postagens. Grupos ativos atraem mais membros e mantêm o engajamento alto.
+
+## 5. Promova em Outras Redes
+
+Compartilhe o link do seu grupo em outras redes sociais, como Instagram, Facebook e Twitter.
+
+## 6. Use Plataformas de Divulgação
+
+Cadastre seu grupo em plataformas especializadas em divulgação de grupos, como o Só Grupos TOP.
+
+## 7. Incentive a Participação
+
+Faça perguntas, crie enquetes e incentive os membros a compartilharem suas opiniões e experiências.
+
+## 8. Organize Eventos Virtuais
+
+Lives, webinars e encontros virtuais aumentam o senso de comunidade e mantêm os membros engajados.
+
+## 9. Reconheça Membros Ativos
+
+Destaque e agradeça membros que contribuem ativamente. Isso incentiva mais participação.
+
+## 10. Monitore e Ajuste
+
+Analise o que funciona e o que não funciona. Esteja disposto a ajustar sua estratégia conforme necessário.
+
+## Conclusão
+
+Crescer um grupo do WhatsApp leva tempo e dedicação, mas seguindo essas dicas, você estará no caminho certo para construir uma comunidade engajada e em constante crescimento.`,
     image_url: 'https://images.unsplash.com/photo-1611746872915-64382b5c76da?w=800&h=600&fit=crop',
     published: true,
     views: 1520,
-    created_at: new Date().toISOString(),
+    created_at: new Date('2024-01-15').toISOString(),
+    updated_at: new Date('2024-01-20').toISOString(),
   },
   {
     id: '2',
     title: 'Como Moderar um Grupo Grande',
     slug: 'como-moderar-grupo-grande',
     excerpt: 'Estratégias eficazes de moderação para manter a ordem em grupos com muitos membros.',
-    content: '# Conteúdo do post aqui...',
+    content: `# Como Moderar um Grupo Grande
+
+## O Desafio da Moderação em Escala
+
+Moderar um grupo com centenas ou milhares de membros é uma tarefa completamente diferente de gerenciar um pequeno grupo. Aqui estão as melhores práticas para manter a ordem.
+
+## Monte uma Equipe de Moderadores
+
+Você não pode fazer tudo sozinho. Recrute moderadores confiáveis e distribua responsabilidades.
+
+## Estabeleça Regras Claras
+
+As regras devem ser:
+- Específicas e detalhadas
+- Visíveis para todos
+- Aplicadas de forma consistente
+
+## Use Ferramentas de Automação
+
+Aproveite bots e ferramentas automatizadas para:
+- Filtrar spam
+- Dar boas-vindas a novos membros
+- Responder perguntas frequentes
+
+## Defina Consequências
+
+Estabeleça um sistema claro de advertências e punições para violações de regras.
+
+## Mantenha a Comunicação
+
+Mantenha um canal aberto com seus moderadores e membros. Transparência é essencial.
+
+## Conclusão
+
+Moderar um grupo grande requer planejamento, equipe e ferramentas adequadas. Com as estratégias certas, você pode manter a ordem e criar uma comunidade saudável.`,
     image_url: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&h=600&fit=crop',
     published: true,
     views: 980,
-    created_at: new Date().toISOString(),
+    created_at: new Date('2024-02-01').toISOString(),
+    updated_at: new Date('2024-02-05').toISOString(),
+  },
+  {
+    id: '3',
+    title: 'Telegram vs WhatsApp: Qual o Melhor para Grupos?',
+    slug: 'telegram-vs-whatsapp-grupos',
+    excerpt: 'Compare as duas plataformas e descubra qual é a melhor opção para o seu tipo de comunidade.',
+    content: `# Telegram vs WhatsApp: Qual o Melhor para Grupos?
+
+## Introdução
+
+Escolher entre Telegram e WhatsApp para criar sua comunidade é uma decisão importante. Vamos comparar as principais diferenças.
+
+## Limite de Membros
+
+- **WhatsApp**: até 1.024 membros
+- **Telegram**: até 200.000 membros
+
+## Recursos Administrativos
+
+O Telegram oferece ferramentas muito mais avançadas para administradores, incluindo permissões granulares e bots.
+
+## Privacidade
+
+O Telegram permite criar grupos e canais públicos, enquanto o WhatsApp é mais focado em privacidade.
+
+## Conclusão
+
+Para grupos menores e mais pessoais, WhatsApp é excelente. Para comunidades grandes e públicas, Telegram é a melhor escolha.`,
+    image_url: 'https://images.unsplash.com/photo-1614680376593-902f74cf0d41?w=800&h=600&fit=crop',
+    published: true,
+    views: 2340,
+    created_at: new Date('2024-02-10').toISOString(),
+    updated_at: new Date('2024-02-12').toISOString(),
   },
 ];
+
+export const mockSeoSettings = {
+  site_title: "Só Grupos TOP - Descubra os Melhores Grupos",
+  site_description: "Encontre e participe das melhores comunidades no WhatsApp, Telegram e Discord. Milhares de grupos organizados por categoria. Cadastre seu grupo gratuitamente!",
+  site_keywords: "grupos whatsapp, grupos telegram, grupos discord, comunidades online, cadastrar grupo, grupos brasil, divulgar grupo",
+  og_image: "https://sogrupos.com.br/og-image.jpg",
+  google_analytics_id: "",
+  facebook_pixel_id: "",
+  google_search_console_verification: "",
+  robots_txt_content: `User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /auth
+Disallow: /boost-group
+Disallow: /credits
+
+Sitemap: https://sogrupos.com.br/sitemap.xml`,
+  sitemap_enabled: true,
+};
 
 export const mockUser = {
   id: 'user-1',

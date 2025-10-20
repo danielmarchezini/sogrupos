@@ -10,6 +10,10 @@ import { Label } from "@/components/ui/label";
 import { mockUser, mockBoostPlans } from "@/lib/mockData";
 import { CreditCard, Check, Star, Zap, Crown, Copy } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { SeoHead } from "@/components/SeoHead";
+import { SITE_URL } from "@/lib/seo";
+import { trackEvent } from "@/hooks/useGoogleAnalytics";
+import { trackPixelEvent } from "@/hooks/useFacebookPixel";
 
 const Credits = () => {
   const navigate = useNavigate();
@@ -48,8 +52,22 @@ const Credits = () => {
     });
   };
 
+  const handlePurchase = (plan: any) => {
+    setSelectedPlan(plan);
+    setShowPaymentDialog(true);
+    trackEvent("purchase", { plan: plan.name, value: plan.price });
+    trackPixelEvent("AddToCart", { value: plan.price, currency: "BRL" });
+  };
+
   return (
     <div className="min-h-screen bg-background">
+      <SeoHead
+        title="Comprar Créditos"
+        description="Compre créditos para impulsionar seus grupos."
+        canonical={`${SITE_URL}/credits`}
+        noindex={true}
+        nofollow={true}
+      />
       <Header />
 
       <div className="container mx-auto px-4 py-8">
@@ -144,6 +162,7 @@ const Credits = () => {
                     </div>
                   </div>
                   <Button
+                    onClick={() => handlePurchase(plan)}
                     className={`w-full ${isPremium ? 'gradient-accent' : ''}`}
                     variant={isPremium ? 'default' : 'outline'}
                     onClick={() => handleBuyPlan(plan)}

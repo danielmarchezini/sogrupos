@@ -16,9 +16,13 @@ import {
   X,
   Eye,
   Trash2,
-  Shield
+  Shield,
+  Settings
 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { SeoHead } from "@/components/SeoHead";
+import { SITE_URL } from "@/lib/seo";
+import AdminSeo from "./admin/AdminSeo";
 
 const Admin = () => {
   const [groups] = useState(mockGroups);
@@ -65,6 +69,13 @@ const Admin = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SeoHead
+        title="Painel Admin"
+        description="Painel administrativo"
+        canonical={`${SITE_URL}/admin`}
+        noindex={true}
+        nofollow={true}
+      />
       <Header />
 
       <div className="container mx-auto px-4 py-8">
@@ -139,6 +150,10 @@ const Admin = () => {
             <TabsTrigger value="groups">Grupos</TabsTrigger>
             <TabsTrigger value="users">Usuários</TabsTrigger>
             <TabsTrigger value="categories">Categorias</TabsTrigger>
+            <TabsTrigger value="seo">
+              <Settings className="h-4 w-4 mr-2" />
+              SEO
+            </TabsTrigger>
             <TabsTrigger value="settings">Configurações</TabsTrigger>
           </TabsList>
 
@@ -274,6 +289,11 @@ const Admin = () => {
                 </Table>
               </CardContent>
             </Card>
+          </TabsContent>
+
+          {/* SEO Tab */}
+          <TabsContent value="seo">
+            <AdminSeo />
           </TabsContent>
 
           {/* Configurações Tab */}

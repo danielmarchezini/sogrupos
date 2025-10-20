@@ -5,6 +5,8 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Badge } from "@/components/ui/badge";
 import { Check, Star, Zap, Crown } from "lucide-react";
 import { mockBoostPlans } from "@/lib/mockData";
+import { SeoHead } from "@/components/SeoHead";
+import { SITE_URL } from "@/lib/seo";
 
 const Plans = () => {
   const getPlanIcon = (index: number) => {
@@ -35,6 +37,13 @@ const Plans = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SeoHead
+        title="Planos de Impulsionamento"
+        description="Impulsione seu grupo e alcance mais pessoas. Escolha o plano ideal para destacar seu grupo no topo da lista e crescer sua comunidade rapidamente."
+        keywords="planos boost, impulsionar grupo, destacar grupo, planos whatsapp, crescer grupo"
+        canonical={`${SITE_URL}/plans`}
+      />
+      
       <Header />
 
       <div className="container mx-auto px-4 py-12">

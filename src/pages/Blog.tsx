@@ -6,6 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Search, Eye } from "lucide-react";
 import { mockBlogPosts } from "@/lib/mockData";
+import { SeoHead } from "@/components/SeoHead";
+import { SITE_URL } from "@/lib/seo";
 
 const Blog = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -17,6 +19,13 @@ const Blog = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SeoHead
+        title="Blog - Dicas e Estratégias para Grupos"
+        description="Aprenda tudo sobre como criar, gerenciar e crescer seus grupos do WhatsApp, Telegram e Discord. Dicas práticas e atualizadas."
+        keywords="dicas whatsapp, estratégias grupos, gerenciar comunidade, crescer grupo, blog grupos"
+        canonical={`${SITE_URL}/blog`}
+      />
+      
       <Header />
 
       <div className="container mx-auto px-4 py-12">

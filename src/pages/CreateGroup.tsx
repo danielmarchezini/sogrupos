@@ -11,6 +11,10 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { mockCategories } from "@/lib/mockData";
 import { Upload, ArrowLeft } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { SeoHead } from "@/components/SeoHead";
+import { SITE_URL } from "@/lib/seo";
+import { trackEvent } from "@/hooks/useGoogleAnalytics";
+import { trackPixelEvent } from "@/hooks/useFacebookPixel";
 
 const predefinedRules = [
   "Proibido conteúdo adulto",
@@ -72,6 +76,12 @@ const CreateGroup = () => {
       description: "Seu grupo está aguardando aprovação da moderação.",
     });
     
+    trackEvent("create_group", { 
+      category: formData.category_id,
+      group_type: formData.group_type 
+    });
+    trackPixelEvent("Lead", { content_name: formData.name });
+    
     setTimeout(() => {
       navigate("/dashboard");
     }, 1500);
@@ -79,6 +89,13 @@ const CreateGroup = () => {
 
   return (
     <div className="min-h-screen bg-background">
+      <SeoHead
+        title="Cadastrar Grupo Grátis"
+        description="Cadastre seu grupo do WhatsApp, Telegram ou Discord gratuitamente e alcance milhares de pessoas interessadas. Comece agora mesmo!"
+        keywords="cadastrar grupo, criar grupo, divulgar grupo whatsapp, divulgar telegram, cadastro gratuito"
+        canonical={`${SITE_URL}/create-group`}
+      />
+      
       <Header />
 
       <div className="container mx-auto px-4 py-8 max-w-4xl">
