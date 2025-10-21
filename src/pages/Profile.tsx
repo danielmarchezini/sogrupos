@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
+import { useGroups } from "@/contexts/GroupsContext";
 import Header from "@/components/Header";
 import GroupCard from "@/components/GroupCard";
 import { Button } from "@/components/ui/button";
@@ -10,21 +12,32 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { mockUser, mockGroups } from "@/lib/mockData";
+
 import { CreditCard, Users, TrendingUp, Edit, Save } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
 const Profile = () => {
+  const navigate = useNavigate();
+  const { user, isAuthenticated, updateUser } = useAuth();
+  const { getGroupsByUser } = useGroups();
   const [isEditing, setIsEditing] = useState(false);
+
+  // Redirect if not authenticated
+  if (!isAuthenticated || !user) {
+    navigate('/auth');
+    return null;
+  }
+
   const [formData, setFormData] = useState({
-    full_name: mockUser.full_name,
-    email: mockUser.email,
-    phone_number: mockUser.phone_number,
+    full_name: user.full_name,
+    email: user.email,
+    phone_number: user.phone_number || '',
   });
 
-  const userGroups = mockGroups.filter(g => g.user_id === mockUser.id);
+  const userGroups = getGroupsByUser(user.id);
 
   const handleSave = () => {
+    updateUser(formData);
     toast({
       title: "Perfil atualizado",
       description: "Suas informações foram salvas com sucesso.",
@@ -42,21 +55,21 @@ const Profile = () => {
           <CardHeader>
             <div className="flex flex-col md:flex-row items-center gap-6">
               <Avatar className="h-24 w-24">
-                <AvatarImage src={mockUser.avatar_url} alt={mockUser.full_name} />
+                <AvatarImage src={user.avatar_url} alt={user.full_name} />
                 <AvatarFallback className="text-2xl">
-                  {mockUser.full_name.split(' ').map(n => n[0]).join('')}
+                  {user.full_name.split(' ').map(n => n[0]).join('')}
                 </AvatarFallback>
               </Avatar>
               <div className="flex-1 text-center md:text-left">
-                <CardTitle className="text-3xl mb-2">{mockUser.full_name}</CardTitle>
-                <CardDescription className="text-lg">{mockUser.email}</CardDescription>
+                <CardTitle className="text-3xl mb-2">{user.full_name}</CardTitle>
+                <CardDescription className="text-lg">{user.email}</CardDescription>
                 <div className="flex gap-2 mt-3 justify-center md:justify-start">
                   <Badge variant="secondary" className="capitalize">
-                    {mockUser.role}
+                    {user.role}
                   </Badge>
                   <Badge className="gradient-accent">
                     <CreditCard className="h-3 w-3 mr-1" />
-                    {mockUser.credits} créditos
+                    {user.credits} créditos
                   </Badge>
                 </div>
               </div>
@@ -120,7 +133,7 @@ const Profile = () => {
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Créditos Disponíveis</p>
-                  <p className="text-2xl font-bold">{mockUser.credits}</p>
+                  <p className="text-2xl font-bold">{user.credits}</p>
                 </div>
               </div>
             </CardContent>
@@ -194,7 +207,7 @@ const Profile = () => {
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {userGroups.map((group) => (
-                  <GroupCard key={group.id} group={group} />
+                  <GroupCard key={group.id} group={group as any} />
                 ))}
               </div>
             </div>

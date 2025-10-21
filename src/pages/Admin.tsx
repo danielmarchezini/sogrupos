@@ -1,12 +1,15 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
+import { useGroups } from "@/contexts/GroupsContext";
+import { usePlans } from "@/contexts/PlansContext";
 import Header from "@/components/Header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { mockGroups, mockUser, mockCategories } from "@/lib/mockData";
+import { mockCategories } from "@/lib/mockData";
+
 import { 
   Users, 
   FolderOpen, 
@@ -17,55 +20,46 @@ import {
   Eye,
   Trash2,
   Shield,
-  Settings
+  Settings,
+  Plus,
+  Edit
 } from "lucide-react";
-import { toast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { SeoHead } from "@/components/SeoHead";
 import { SITE_URL } from "@/lib/seo";
 import AdminSeo from "./admin/AdminSeo";
+import AdminPlans from "./admin/AdminPlans";
 
 const Admin = () => {
-  const [groups] = useState(mockGroups);
+  const navigate = useNavigate();
+  const { user, isAdmin } = useAuth();
+  const { groups, approveGroup, rejectGroup, deleteGroup, getPendingGroups } = useGroups();
+  
+  // Check if user is admin
+  if (!isAdmin || !user) {
+    navigate('/dashboard');
+    return null;
+  }
   
   // Stats
-  const pendingGroups = groups.filter(g => g.status === "pending_approval");
-  const approvedGroups = groups.filter(g => g.status === "approved");
+  const pendingGroups = getPendingGroups();
+  const approvedGroups = groups.filter(g => g.status === 'approved');
   const totalUsers = 150; // Mock
   const totalRevenue = 4589.50; // Mock
 
   const handleApprove = (groupId: string) => {
-    toast({
-      title: "Grupo aprovado",
-      description: "O grupo foi aprovado e está visível publicamente.",
-    });
+    approveGroup(groupId);
   };
 
   const handleReject = (groupId: string) => {
-    toast({
-      title: "Grupo rejeitado",
-      description: "O grupo foi rejeitado e o usuário foi notificado.",
-      variant: "destructive",
-    });
+    rejectGroup(groupId);
   };
 
-  // Check if user is admin
-  if (mockUser.role !== "admin") {
-    return (
-      <div className="min-h-screen bg-background">
-        <Header />
-        <div className="container mx-auto px-4 py-16 text-center">
-          <Shield className="h-16 w-16 mx-auto mb-4 text-muted-foreground" />
-          <h1 className="text-3xl font-bold mb-2">Acesso Negado</h1>
-          <p className="text-muted-foreground mb-6">
-            Você não tem permissão para acessar esta área.
-          </p>
-          <Button asChild>
-            <Link to="/dashboard">Voltar ao Dashboard</Link>
-          </Button>
-        </div>
-      </div>
-    );
-  }
+  const handleDelete = (groupId: string) => {
+    if (confirm("Tem certeza que deseja excluir este grupo?")) {
+      deleteGroup(groupId);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -150,6 +144,7 @@ const Admin = () => {
             <TabsTrigger value="groups">Grupos</TabsTrigger>
             <TabsTrigger value="users">Usuários</TabsTrigger>
             <TabsTrigger value="categories">Categorias</TabsTrigger>
+            <TabsTrigger value="plans">Planos</TabsTrigger>
             <TabsTrigger value="seo">
               <Settings className="h-4 w-4 mr-2" />
               SEO
@@ -187,12 +182,12 @@ const Admin = () => {
                           <Badge
                             variant={
                               group.status === "approved" ? "default" :
-                              group.status === "pending_approval" ? "secondary" :
+                              group.status === "pending" ? "secondary" :
                               "destructive"
                             }
                           >
                             {group.status === "approved" ? "Aprovado" :
-                             group.status === "pending_approval" ? "Pendente" :
+                             group.status === "pending" ? "Pendente" :
                              "Rejeitado"}
                           </Badge>
                         </TableCell>
@@ -203,7 +198,7 @@ const Admin = () => {
                                 <Eye className="h-4 w-4" />
                               </Link>
                             </Button>
-                            {group.status === "pending_approval" && (
+                            {group.status === "pending" && (
                               <>
                                 <Button
                                   variant="ghost"
@@ -289,6 +284,11 @@ const Admin = () => {
                 </Table>
               </CardContent>
             </Card>
+          </TabsContent>
+
+          {/* Plans Tab */}
+          <TabsContent value="plans">
+            <AdminPlans />
           </TabsContent>
 
           {/* SEO Tab */}

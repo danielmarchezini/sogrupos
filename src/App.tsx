@@ -4,6 +4,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
+import { AuthProvider } from "@/contexts/AuthContext";
+import { GroupsProvider } from "@/contexts/GroupsContext";
+import { PlansProvider } from "@/contexts/PlansContext";
 import { useGoogleAnalytics } from "@/hooks/useGoogleAnalytics";
 import { useFacebookPixel } from "@/hooks/useFacebookPixel";
 import { mockSeoSettings } from "@/lib/mockData";
@@ -58,7 +61,13 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
-          <AppContent />
+          <AuthProvider>
+            <GroupsProvider>
+              <PlansProvider>
+                <AppContent />
+              </PlansProvider>
+            </GroupsProvider>
+          </AuthProvider>
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>

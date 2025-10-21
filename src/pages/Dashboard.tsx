@@ -1,17 +1,28 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
+import { useGroups } from "@/contexts/GroupsContext";
 import Header from "@/components/Header";
 import GroupCard from "@/components/GroupCard";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Plus, TrendingUp, Coins, Users, Settings } from "lucide-react";
-import { mockGroups, mockUser } from "@/lib/mockData";
+
 import { SeoHead } from "@/components/SeoHead";
 import { SITE_URL } from "@/lib/seo";
 
 const Dashboard = () => {
-  // Filtrar grupos do usuário (mock - todos grupos para demo)
-  const userGroups = mockGroups.slice(0, 4);
+  const navigate = useNavigate();
+  const { user, isAuthenticated } = useAuth();
+  const { getGroupsByUser } = useGroups();
+
+  // Redirect if not authenticated
+  if (!isAuthenticated || !user) {
+    navigate('/auth');
+    return null;
+  }
+
+  const userGroups = getGroupsByUser(user.id);
 
   return (
     <div className="min-h-screen bg-background">
@@ -23,12 +34,12 @@ const Dashboard = () => {
         nofollow={true}
       />
       
-      <Header isAuthenticated={true} />
+      <Header />
 
       <div className="container mx-auto px-4 py-8">
         {/* Welcome Section */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-2">Bem-vindo, {mockUser.full_name}!</h1>
+          <h1 className="text-3xl font-bold mb-2">Bem-vindo, {user.full_name}!</h1>
           <p className="text-muted-foreground">Gerencie seus grupos e impulsione sua comunidade</p>
         </div>
 
@@ -40,7 +51,7 @@ const Dashboard = () => {
               <Coins className="h-4 w-4 text-accent" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{mockUser.credits}</div>
+              <div className="text-2xl font-bold">{user.credits}</div>
               <p className="text-xs text-muted-foreground">
                 <Link to="/credits" className="text-primary hover:underline">
                   Comprar mais
@@ -162,7 +173,7 @@ const Dashboard = () => {
           {userGroups.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {userGroups.map((group) => (
-                <GroupCard key={group.id} group={group} />
+                <GroupCard key={group.id} group={group as any} />
               ))}
             </div>
           ) : (

@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/contexts/AuthContext";
+import { useGroups } from "@/contexts/GroupsContext";
 import Header from "@/components/Header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -30,6 +32,8 @@ const predefinedRules = [
 
 const CreateGroup = () => {
   const navigate = useNavigate();
+  const { user, isAuthenticated } = useAuth();
+  const { addGroup } = useGroups();
   const [imagePreview, setImagePreview] = useState<string>("");
   const [selectedRules, setSelectedRules] = useState<string[]>([]);
   const [formData, setFormData] = useState({
@@ -40,6 +44,12 @@ const CreateGroup = () => {
     invite_link: "",
     custom_rules: "",
   });
+
+  // Redirect if not authenticated
+  if (!isAuthenticated) {
+    navigate('/auth');
+    return null;
+  }
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -71,9 +81,21 @@ const CreateGroup = () => {
       return;
     }
 
-    toast({
-      title: "Grupo criado com sucesso!",
-      description: "Seu grupo está aguardando aprovação da moderação.",
+    const slug = formData.name.toLowerCase().replace(/\s+/g, '-');
+    
+    addGroup({
+      user_id: user!.id,
+      name: formData.name,
+      slug,
+      description: formData.description,
+      category_id: formData.category_id,
+      category: { name: '' }, // Will be populated from context
+      group_type: formData.group_type as 'whatsapp' | 'telegram' | 'discord' | 'other',
+      invite_link: formData.invite_link,
+      image_url: imagePreview,
+      is_boosted: false,
+      rules: formData.custom_rules,
+      predefined_rules: selectedRules,
     });
     
     trackEvent("create_group", { 

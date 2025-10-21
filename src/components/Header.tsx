@@ -1,13 +1,10 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Users, LogIn, UserCircle, LayoutDashboard } from "lucide-react";
+import { Users, LogIn, UserCircle, LayoutDashboard, LogOut } from "lucide-react";
+import { useAuth } from "@/contexts/AuthContext";
 
-interface HeaderProps {
-  isAuthenticated?: boolean;
-  isAdmin?: boolean;
-}
-
-const Header = ({ isAuthenticated = false, isAdmin = false }: HeaderProps) => {
+const Header = () => {
+  const { isAuthenticated, isAdmin, logout } = useAuth();
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto px-4">
@@ -53,6 +50,10 @@ const Header = ({ isAuthenticated = false, isAdmin = false }: HeaderProps) => {
                     <Link to="/admin">Admin</Link>
                   </Button>
                 )}
+                <Button variant="ghost" size="sm" onClick={logout}>
+                  <LogOut className="mr-2 h-4 w-4" />
+                  Sair
+                </Button>
               </>
             ) : (
               <Button size="sm" asChild>
