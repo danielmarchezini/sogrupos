@@ -165,7 +165,6 @@ const Credits = () => {
                     onClick={() => handlePurchase(plan)}
                     className={`w-full ${isPremium ? 'gradient-accent' : ''}`}
                     variant={isPremium ? 'default' : 'outline'}
-                    onClick={() => handleBuyPlan(plan)}
                   >
                     Comprar Agora
                   </Button>
