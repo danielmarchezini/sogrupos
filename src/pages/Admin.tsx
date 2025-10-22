@@ -32,12 +32,14 @@ import AdminPlans from "./admin/AdminPlans";
 
 const Admin = () => {
   const navigate = useNavigate();
-  const { user, isAdmin } = useAuth();
+  const { user, isAdmin, isLoading } = useAuth();
   const { groups, approveGroup, rejectGroup, deleteGroup, getPendingGroups } = useGroups();
   
   // Check if user is admin
-  if (!isAdmin || !user) {
-    navigate('/dashboard');
+  if (isLoading || !isAdmin || !user) {
+    if (!isLoading && (!isAdmin || !user)) {
+      navigate('/dashboard');
+    }
     return null;
   }
   

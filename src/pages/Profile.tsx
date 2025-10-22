@@ -18,7 +18,7 @@ import { toast } from "@/hooks/use-toast";
 
 const Profile = () => {
   const navigate = useNavigate();
-  const { user, isAuthenticated, updateUser } = useAuth();
+  const { user, isAuthenticated, isLoading, updateUser } = useAuth();
   const { getGroupsByUser } = useGroups();
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState({
@@ -29,10 +29,10 @@ const Profile = () => {
 
   // Redirect if not authenticated
   useEffect(() => {
-    if (!isAuthenticated) {
+    if (!isLoading && !isAuthenticated) {
       navigate('/auth');
     }
-  }, [isAuthenticated, navigate]);
+  }, [isAuthenticated, isLoading, navigate]);
 
   // Update form data when user loads
   useEffect(() => {
@@ -46,7 +46,7 @@ const Profile = () => {
   }, [user]);
 
   // Show loading while checking auth
-  if (!user) {
+  if (isLoading || !user) {
     return null;
   }
 

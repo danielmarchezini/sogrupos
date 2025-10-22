@@ -32,7 +32,7 @@ const predefinedRules = [
 
 const CreateGroup = () => {
   const navigate = useNavigate();
-  const { user, isAuthenticated } = useAuth();
+  const { user, isAuthenticated, isLoading } = useAuth();
   const { addGroup } = useGroups();
   const [imagePreview, setImagePreview] = useState<string>("");
   const [selectedRules, setSelectedRules] = useState<string[]>([]);
@@ -47,13 +47,13 @@ const CreateGroup = () => {
 
   // Redirect if not authenticated
   useEffect(() => {
-    if (!isAuthenticated) {
+    if (!isLoading && !isAuthenticated) {
       navigate('/auth');
     }
-  }, [isAuthenticated, navigate]);
+  }, [isAuthenticated, isLoading, navigate]);
 
   // Show loading while checking auth
-  if (!user) {
+  if (isLoading || !user) {
     return null;
   }
 
