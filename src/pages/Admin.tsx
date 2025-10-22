@@ -29,6 +29,7 @@ import { SeoHead } from "@/components/SeoHead";
 import { SITE_URL } from "@/lib/seo";
 import AdminSeo from "./admin/AdminSeo";
 import AdminPlans from "./admin/AdminPlans";
+import AdminSettings from "./admin/AdminSettings";
 
 const Admin = () => {
   const navigate = useNavigate();
@@ -300,17 +301,7 @@ const Admin = () => {
 
           {/* Configurações Tab */}
           <TabsContent value="settings">
-            <Card>
-              <CardHeader>
-                <CardTitle>Configurações do Sistema</CardTitle>
-                <CardDescription>Ajuste as configurações gerais da plataforma</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground text-center py-8">
-                  Funcionalidade em desenvolvimento
-                </p>
-              </CardContent>
-            </Card>
+            <AdminSettings />
           </TabsContent>
         </Tabs>
       </div>
