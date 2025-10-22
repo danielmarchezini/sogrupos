@@ -1,4 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useGroups } from "@/contexts/GroupsContext";
 import Header from "@/components/Header";
@@ -17,8 +18,14 @@ const Dashboard = () => {
   const { getGroupsByUser } = useGroups();
 
   // Redirect if not authenticated
-  if (!isAuthenticated || !user) {
-    navigate('/auth');
+  useEffect(() => {
+    if (!isAuthenticated) {
+      navigate('/auth');
+    }
+  }, [isAuthenticated, navigate]);
+
+  // Show loading while checking auth
+  if (!user) {
     return null;
   }
 

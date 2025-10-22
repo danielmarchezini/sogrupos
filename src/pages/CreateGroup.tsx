@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useGroups } from "@/contexts/GroupsContext";
@@ -46,8 +46,14 @@ const CreateGroup = () => {
   });
 
   // Redirect if not authenticated
-  if (!isAuthenticated) {
-    navigate('/auth');
+  useEffect(() => {
+    if (!isAuthenticated) {
+      navigate('/auth');
+    }
+  }, [isAuthenticated, navigate]);
+
+  // Show loading while checking auth
+  if (!user) {
     return null;
   }
 

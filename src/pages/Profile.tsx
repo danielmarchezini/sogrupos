@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { useGroups } from "@/contexts/GroupsContext";
@@ -21,18 +21,34 @@ const Profile = () => {
   const { user, isAuthenticated, updateUser } = useAuth();
   const { getGroupsByUser } = useGroups();
   const [isEditing, setIsEditing] = useState(false);
+  const [formData, setFormData] = useState({
+    full_name: user?.full_name || '',
+    email: user?.email || '',
+    phone_number: user?.phone_number || '',
+  });
 
   // Redirect if not authenticated
-  if (!isAuthenticated || !user) {
-    navigate('/auth');
+  useEffect(() => {
+    if (!isAuthenticated) {
+      navigate('/auth');
+    }
+  }, [isAuthenticated, navigate]);
+
+  // Update form data when user loads
+  useEffect(() => {
+    if (user) {
+      setFormData({
+        full_name: user.full_name,
+        email: user.email,
+        phone_number: user.phone_number || '',
+      });
+    }
+  }, [user]);
+
+  // Show loading while checking auth
+  if (!user) {
     return null;
   }
-
-  const [formData, setFormData] = useState({
-    full_name: user.full_name,
-    email: user.email,
-    phone_number: user.phone_number || '',
-  });
 
   const userGroups = getGroupsByUser(user.id);
 
