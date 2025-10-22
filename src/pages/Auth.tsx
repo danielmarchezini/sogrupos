@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,40 +9,62 @@ import { Users } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { SeoHead } from "@/components/SeoHead";
 import { SITE_URL } from "@/lib/seo";
+import { useAuth } from "@/contexts/AuthContext";
 
 const Auth = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { login, signup, isAuthenticated, isLoading: authLoading } = useAuth();
   const [isLoading, setIsLoading] = useState(false);
+
+  // Redirect if already authenticated
+  useEffect(() => {
+    if (!authLoading && isAuthenticated) {
+      navigate('/dashboard');
+    }
+  }, [isAuthenticated, authLoading, navigate]);
 
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
 
-    // Mock login (sem database)
-    setTimeout(() => {
-      setIsLoading(false);
+    const formData = new FormData(e.currentTarget);
+    const email = formData.get('email') as string;
+    const password = formData.get('password') as string;
+
+    try {
+      await login(email, password);
+    } catch (error: any) {
       toast({
-        title: "Login realizado!",
-        description: "Bem-vindo de volta.",
+        title: "Erro no login",
+        description: error.message,
+        variant: "destructive",
       });
-      navigate("/dashboard");
-    }, 1000);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleSignup = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
 
-    // Mock signup (sem database)
-    setTimeout(() => {
-      setIsLoading(false);
+    const formData = new FormData(e.currentTarget);
+    const name = formData.get('name') as string;
+    const email = formData.get('email') as string;
+    const password = formData.get('password') as string;
+
+    try {
+      await signup(name, email, password);
+    } catch (error: any) {
       toast({
-        title: "Conta criada!",
-        description: "Sua conta foi criada com sucesso.",
+        title: "Erro no cadastro",
+        description: error.message,
+        variant: "destructive",
       });
-      navigate("/dashboard");
-    }, 1000);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -90,6 +112,7 @@ const Auth = () => {
                     <Label htmlFor="login-email">E-mail</Label>
                     <Input
                       id="login-email"
+                      name="email"
                       type="email"
                       placeholder="seu@email.com"
                       required
@@ -99,6 +122,7 @@ const Auth = () => {
                     <Label htmlFor="login-password">Senha</Label>
                     <Input
                       id="login-password"
+                      name="password"
                       type="password"
                       placeholder="••••••••"
                       required
@@ -120,6 +144,7 @@ const Auth = () => {
                     <Label htmlFor="signup-name">Nome Completo</Label>
                     <Input
                       id="signup-name"
+                      name="name"
                       type="text"
                       placeholder="João Silva"
                       required
@@ -129,6 +154,7 @@ const Auth = () => {
                     <Label htmlFor="signup-email">E-mail</Label>
                     <Input
                       id="signup-email"
+                      name="email"
                       type="email"
                       placeholder="seu@email.com"
                       required
@@ -138,6 +164,7 @@ const Auth = () => {
                     <Label htmlFor="signup-password">Senha</Label>
                     <Input
                       id="signup-password"
+                      name="password"
                       type="password"
                       placeholder="••••••••"
                       required
