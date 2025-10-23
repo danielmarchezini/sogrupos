@@ -1,0 +1,13 @@
+# Supabase Configuration File
+
+[functions.create-pix]
+verify_jwt = false
+
+[functions.check-pix-status]
+verify_jwt = false
+
+[functions.cancel-pix]
+verify_jwt = false
+
+[functions.pix-webhook]
+verify_jwt = false
