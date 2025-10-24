@@ -7,7 +7,10 @@ import GroupCard from "@/components/GroupCard";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Plus, TrendingUp, Coins, Users, Settings } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
+import { Plus, TrendingUp, Coins, Users, Settings, Eye, MousePointer } from "lucide-react";
+import { toast } from "sonner";
 
 import { SeoHead } from "@/components/SeoHead";
 import { SITE_URL } from "@/lib/seo";
@@ -15,7 +18,7 @@ import { SITE_URL } from "@/lib/seo";
 const Dashboard = () => {
   const navigate = useNavigate();
   const { user, isAuthenticated, isLoading } = useAuth();
-  const { getGroupsByUser } = useGroups();
+  const { getGroupsByUser, updateGroup } = useGroups();
 
   // Redirect if not authenticated
   useEffect(() => {
@@ -30,6 +33,11 @@ const Dashboard = () => {
   }
 
   const userGroups = getGroupsByUser(user.id);
+
+  const handleAutoRenewToggle = (groupId: string, currentValue: boolean) => {
+    updateGroup(groupId, { auto_renew: !currentValue });
+    toast.success(!currentValue ? 'Renovação automática ativada!' : 'Renovação automática desativada!');
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -178,9 +186,70 @@ const Dashboard = () => {
           </div>
 
           {userGroups.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="space-y-6">
               {userGroups.map((group) => (
-                <GroupCard key={group.id} group={group as any} />
+                <Card key={group.id}>
+                  <CardContent className="p-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                      {/* Group Card */}
+                      <div className="lg:col-span-2">
+                        <GroupCard group={group as any} />
+                      </div>
+
+                      {/* Analytics & Settings */}
+                      <div className="space-y-4">
+                        {/* Analytics */}
+                        <Card className="bg-muted/50">
+                          <CardHeader className="pb-3">
+                            <CardTitle className="text-sm font-medium">Analytics</CardTitle>
+                          </CardHeader>
+                          <CardContent className="space-y-2">
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-2 text-sm">
+                                <Eye className="h-4 w-4 text-muted-foreground" />
+                                <span>Visualizações</span>
+                              </div>
+                              <Badge variant="secondary">{group.views || 0}</Badge>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-2 text-sm">
+                                <MousePointer className="h-4 w-4 text-muted-foreground" />
+                                <span>Cliques</span>
+                              </div>
+                              <Badge variant="secondary">{group.clicks || 0}</Badge>
+                            </div>
+                          </CardContent>
+                        </Card>
+
+                        {/* Auto-renew Setting */}
+                        {group.is_boosted && (
+                          <Card className="bg-muted/50">
+                            <CardHeader className="pb-3">
+                              <CardTitle className="text-sm font-medium">Configurações</CardTitle>
+                            </CardHeader>
+                            <CardContent>
+                              <div className="flex items-center justify-between">
+                                <div className="space-y-0.5">
+                                  <Label htmlFor={`auto-renew-${group.id}`} className="text-sm">
+                                    Renovação automática
+                                  </Label>
+                                  <p className="text-xs text-muted-foreground">
+                                    Renova automaticamente ao expirar
+                                  </p>
+                                </div>
+                                <Switch
+                                  id={`auto-renew-${group.id}`}
+                                  checked={group.auto_renew || false}
+                                  onCheckedChange={() => handleAutoRenewToggle(group.id, group.auto_renew || false)}
+                                />
+                              </div>
+                            </CardContent>
+                          </Card>
+                        )}
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
               ))}
             </div>
           ) : (

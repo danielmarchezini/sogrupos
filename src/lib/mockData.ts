@@ -29,6 +29,9 @@ export const mockGroups = [
     created_at: new Date().toISOString(),
     rules: 'Respeite todos os membros',
     predefined_rules: ['Proibido conteúdo adulto', 'Proibido uso de palavrões'],
+    auto_renew: false,
+    views: 1250,
+    clicks: 340,
   },
   {
     id: '2',
@@ -47,6 +50,9 @@ export const mockGroups = [
     created_at: new Date().toISOString(),
     rules: '',
     predefined_rules: ['Proibido conteúdo adulto', 'Proibido enviar links'],
+    auto_renew: true,
+    views: 890,
+    clicks: 210,
   },
   {
     id: '3',
@@ -99,6 +105,9 @@ export const mockGroups = [
     created_at: new Date().toISOString(),
     rules: '',
     predefined_rules: ['Proibido conteúdo agressivo', 'Proibido uso de palavrões'],
+    auto_renew: false,
+    views: 2340,
+    clicks: 670,
   },
   {
     id: '6',

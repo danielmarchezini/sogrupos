@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { MessageCircle, Send, Hash, Star, Clock } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useGroups } from "@/contexts/GroupsContext";
 
 interface GroupCardProps {
   group: {
@@ -13,14 +14,24 @@ interface GroupCardProps {
     description: string;
     category: { name: string };
     group_type: 'whatsapp' | 'telegram' | 'discord' | 'other';
-    image_url: string;
+    image_url?: string;
     is_boosted: boolean;
     boost_expires_at?: string;
+    status?: string;
+    views?: number;
+    clicks?: number;
+    auto_renew?: boolean;
   };
   showBoostBadge?: boolean;
 }
 
 const GroupCard = ({ group, showBoostBadge = true }: GroupCardProps) => {
+  const { incrementClicks } = useGroups();
+
+  const handleEntrarClick = () => {
+    incrementClicks(group.id);
+  };
+
   const getGroupIcon = () => {
     switch (group.group_type) {
       case 'whatsapp':
@@ -52,11 +63,13 @@ const GroupCard = ({ group, showBoostBadge = true }: GroupCardProps) => {
     )}>
       <CardHeader className="p-0">
         <div className="relative h-48 w-full overflow-hidden">
-          <img
-            src={group.image_url}
-            alt={group.name}
-            className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
-          />
+          {group.image_url && (
+            <img
+              src={group.image_url}
+              alt={group.name}
+              className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+            />
+          )}
           {isActiveBoosted && showBoostBadge && (
             <div className="absolute top-3 right-3">
               <Badge className="gradient-accent font-semibold shadow-lg">
@@ -93,7 +106,7 @@ const GroupCard = ({ group, showBoostBadge = true }: GroupCardProps) => {
         <Button variant="outline" size="sm" className="flex-1" asChild>
           <Link to={`/grupo-whats/${group.slug}`}>Ver Detalhes</Link>
         </Button>
-        <Button size="sm" className="flex-1">
+        <Button size="sm" className="flex-1" onClick={handleEntrarClick}>
           Entrar
         </Button>
       </CardFooter>

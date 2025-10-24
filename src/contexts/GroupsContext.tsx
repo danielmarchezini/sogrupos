@@ -19,6 +19,9 @@ interface Group {
   created_at: string;
   rules?: string;
   predefined_rules?: string[];
+  auto_renew?: boolean;
+  views?: number;
+  clicks?: number;
 }
 
 interface GroupsContextType {
@@ -30,6 +33,8 @@ interface GroupsContextType {
   rejectGroup: (id: string) => void;
   getGroupsByUser: (userId: string) => Group[];
   getPendingGroups: () => Group[];
+  incrementViews: (id: string) => void;
+  incrementClicks: (id: string) => void;
 }
 
 const GroupsContext = createContext<GroupsContextType | undefined>(undefined);
@@ -78,6 +83,18 @@ export const GroupsProvider = ({ children }: { children: ReactNode }) => {
     return groups.filter(g => g.status === 'pending');
   };
 
+  const incrementViews = (id: string) => {
+    setGroups(groups.map(g => 
+      g.id === id ? { ...g, views: (g.views || 0) + 1 } : g
+    ));
+  };
+
+  const incrementClicks = (id: string) => {
+    setGroups(groups.map(g => 
+      g.id === id ? { ...g, clicks: (g.clicks || 0) + 1 } : g
+    ));
+  };
+
   return (
     <GroupsContext.Provider
       value={{
@@ -89,6 +106,8 @@ export const GroupsProvider = ({ children }: { children: ReactNode }) => {
         rejectGroup,
         getGroupsByUser,
         getPendingGroups,
+        incrementViews,
+        incrementClicks,
       }}
     >
       {children}

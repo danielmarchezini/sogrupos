@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Header from "@/components/Header";
 import GroupCard from "@/components/GroupCard";
 import { Button } from "@/components/ui/button";
@@ -12,19 +12,28 @@ import { Link } from "react-router-dom";
 import { SeoHead } from "@/components/SeoHead";
 import { SITE_URL, generateWebSiteSchema } from "@/lib/seo";
 import { trackEvent } from "@/hooks/useGoogleAnalytics";
+import { useGroups } from "@/contexts/GroupsContext";
+import { useAuth } from "@/contexts/AuthContext";
+import { useGroupRotation } from "@/hooks/useGroupRotation";
+import { useBoostExpirationNotifier } from "@/hooks/useBoostExpirationNotifier";
 
 const Index = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const { groups, incrementViews } = useGroups();
+  const { user } = useAuth();
+
+  // Use expiration notifier
+  useBoostExpirationNotifier(groups, user?.id);
 
   // Filtrar grupos
-  const boostedGroups = mockGroups.filter((g) => {
+  const boostedGroups = groups.filter((g) => {
     const now = new Date();
     const expiresAt = g.boost_expires_at ? new Date(g.boost_expires_at) : null;
     return g.is_boosted && expiresAt && expiresAt > now;
   });
 
-  const regularGroups = mockGroups.filter((g) => {
+  const regularGroups = groups.filter((g) => {
     const now = new Date();
     const expiresAt = g.boost_expires_at ? new Date(g.boost_expires_at) : null;
     return !g.is_boosted || !expiresAt || expiresAt <= now;
@@ -34,14 +43,25 @@ const Index = () => {
     const matchesSearch = group.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          group.description.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = selectedCategory === "all" || group.category_id === selectedCategory;
-    return matchesSearch && matchesCategory;
+    return matchesSearch && matchesCategory && group.status === 'approved';
   });
+
+  // Use rotation for boosted groups (max 6 visible)
+  const rotatedBoosted = useGroupRotation(filteredBoosted, 6, 30000);
+
+  // Track views when groups are displayed
+  useEffect(() => {
+    rotatedBoosted.forEach(group => {
+      incrementViews(group.id);
+    });
+  }, [rotatedBoosted.map(g => g.id).join(',')]);
+
 
   const filteredRegular = regularGroups.filter((group) => {
     const matchesSearch = group.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          group.description.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = selectedCategory === "all" || group.category_id === selectedCategory;
-    return matchesSearch && matchesCategory;
+    return matchesSearch && matchesCategory && group.status === 'approved';
   });
 
   const schema = generateWebSiteSchema();
@@ -133,10 +153,15 @@ const Index = () => {
             </div>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredBoosted.map((group) => (
-              <GroupCard key={group.id} group={group} />
+            {rotatedBoosted.map((group) => (
+              <GroupCard key={group.id} group={group as any} />
             ))}
           </div>
+          {filteredBoosted.length > 6 && (
+            <p className="text-center text-sm text-muted-foreground mt-4">
+              Mostrando 6 de {filteredBoosted.length} grupos em destaque (rotação a cada 30s)
+            </p>
+          )}
         </section>
       )}
 
@@ -148,7 +173,7 @@ const Index = () => {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredRegular.map((group) => (
-            <GroupCard key={group.id} group={group} />
+            <GroupCard key={group.id} group={group as any} />
           ))}
         </div>
       </section>
