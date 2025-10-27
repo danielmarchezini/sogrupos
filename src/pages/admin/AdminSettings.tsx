@@ -51,6 +51,15 @@ const AdminSettings = () => {
     creditCardEnabled: true,
     minPurchaseAmount: 5.00,
     maxPurchaseAmount: 1000.00,
+    
+    // Configurações SMTP
+    smtpHost: "",
+    smtpPort: 587,
+    smtpUser: "",
+    smtpPassword: "",
+    smtpFromEmail: "",
+    smtpFromName: "GruposWhats",
+    smtpSecure: false,
   });
 
   const handleChange = (key: string, value: any) => {
@@ -520,6 +529,122 @@ const AdminSettings = () => {
                 onChange={(e) => handleChange('maxPurchaseAmount', parseFloat(e.target.value))}
               />
             </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Configurações SMTP */}
+      <Card>
+        <CardHeader>
+          <div className="flex items-center gap-2">
+            <Mail className="h-5 w-5 text-primary" />
+            <CardTitle>Configuração SMTP</CardTitle>
+          </div>
+          <CardDescription>
+            Configure o servidor SMTP para envio de emails do sistema
+          </CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="smtpHost">Host SMTP</Label>
+              <Input
+                id="smtpHost"
+                value={settings.smtpHost}
+                onChange={(e) => handleChange('smtpHost', e.target.value)}
+                placeholder="smtp.gmail.com"
+              />
+              <p className="text-xs text-muted-foreground">
+                Endereço do servidor SMTP
+              </p>
+            </div>
+            
+            <div className="space-y-2">
+              <Label htmlFor="smtpPort">Porta SMTP</Label>
+              <Input
+                id="smtpPort"
+                type="number"
+                value={settings.smtpPort}
+                onChange={(e) => handleChange('smtpPort', parseInt(e.target.value))}
+                placeholder="587"
+              />
+              <p className="text-xs text-muted-foreground">
+                Porta padrão: 587 (TLS) ou 465 (SSL)
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="smtpUser">Usuário SMTP</Label>
+              <Input
+                id="smtpUser"
+                value={settings.smtpUser}
+                onChange={(e) => handleChange('smtpUser', e.target.value)}
+                placeholder="seu-email@gmail.com"
+              />
+              <p className="text-xs text-muted-foreground">
+                Email ou usuário para autenticação
+              </p>
+            </div>
+            
+            <div className="space-y-2">
+              <Label htmlFor="smtpPassword">Senha SMTP</Label>
+              <Input
+                id="smtpPassword"
+                type="password"
+                value={settings.smtpPassword}
+                onChange={(e) => handleChange('smtpPassword', e.target.value)}
+                placeholder="••••••••"
+              />
+              <p className="text-xs text-muted-foreground">
+                Senha ou token de aplicativo
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="smtpFromEmail">Email do Remetente</Label>
+              <Input
+                id="smtpFromEmail"
+                type="email"
+                value={settings.smtpFromEmail}
+                onChange={(e) => handleChange('smtpFromEmail', e.target.value)}
+                placeholder="noreply@gruposwhats.com"
+              />
+              <p className="text-xs text-muted-foreground">
+                Email que aparecerá como remetente
+              </p>
+            </div>
+            
+            <div className="space-y-2">
+              <Label htmlFor="smtpFromName">Nome do Remetente</Label>
+              <Input
+                id="smtpFromName"
+                value={settings.smtpFromName}
+                onChange={(e) => handleChange('smtpFromName', e.target.value)}
+                placeholder="GruposWhats"
+              />
+              <p className="text-xs text-muted-foreground">
+                Nome que aparecerá como remetente
+              </p>
+            </div>
+          </div>
+
+          <Separator />
+
+          <div className="flex items-center justify-between">
+            <div className="space-y-0.5">
+              <Label>Conexão Segura (TLS/SSL)</Label>
+              <p className="text-sm text-muted-foreground">
+                Usar criptografia TLS/SSL para conexão segura
+              </p>
+            </div>
+            <Switch
+              checked={settings.smtpSecure}
+              onCheckedChange={(checked) => handleChange('smtpSecure', checked)}
+            />
           </div>
         </CardContent>
       </Card>
